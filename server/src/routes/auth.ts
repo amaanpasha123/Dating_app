@@ -1,4 +1,4 @@
-
+import { requireAuth } from "../middleware/requiredAuth.js";
 import { Router } from "express";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
