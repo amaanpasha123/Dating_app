@@ -6,4 +6,4 @@ const userSchema = new Schema({
     dateOfBirth : {type : Date, required : true},
     }, {timestamps : true});
 
-export const user = model("User", userSchema);
+export const User = model("User", userSchema);
