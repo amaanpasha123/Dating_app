@@ -14,3 +14,4 @@ app.use("/api/profile", profile);
 
 await mongoose.connect(process.env.MONGODB_URI!);
 app.listen(3000, () => console.log("Server running on port 3000"));
+
