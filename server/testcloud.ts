@@ -1,17 +1,12 @@
 import "dotenv/config";
-import { v2 as cloudinary } from "cloudinary";
+import mongoose from "mongoose";
 
-const { CLOUDINARY_CLOUD_NAME: cloud, CLOUDINARY_API_KEY: key, CLOUDINARY_API_SECRET: secret } = process.env;
-console.log("Cloud:", cloud, "| Key:", key);
+await mongoose.connect(process.env.MONGODB_URI);
+const db = mongoose.connection.db;
+const users = await db.collection("users").find().toArray();
+const actions = await db.collection("actions").find().toArray();
+const email = (id) => users.find((u) => String(u._id) === String(id))?.email;
 
-const timestamp = Math.floor(Date.now() / 1000);
-const form = new FormData();
-form.append("file", "data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==");
-form.append("api_key", key);
-form.append("timestamp", String(timestamp));
-form.append("signature", cloudinary.utils.api_sign_request({ timestamp }, secret));
-
-const res = await fetch(`https://api.cloudinary.com/v1_1/${cloud}/image/upload`, { method: "POST", body: form });
-console.log("Status:", res.status);
-console.log("Reason:", res.headers.get("x-cld-error"));
-console.log((await res.text()).slice(0, 500));
+console.table(users.map((u) => ({ email: u.email, name: u.name ?? "", photos: u.photos?.length ?? 0 })));
+console.table(actions.map((a) => ({ from: email(a.from), to: email(a.to), type: a.type })));
+await mongoose.disconnect();
