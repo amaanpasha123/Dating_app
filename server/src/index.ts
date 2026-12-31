@@ -15,7 +15,7 @@ app.get("/api/health", (_req, res) => { res.send("working"); });
 app.use("/api/auth", auth);
 app.use("/api/profile", profile);
 app.use("/api/users", users);
-app.use("/api/request", requests);
+app.use("/api/requests", requests);
 
 // must stay below the routes
 app.use((err: any, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
